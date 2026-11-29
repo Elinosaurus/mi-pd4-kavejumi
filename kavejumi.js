@@ -18,6 +18,27 @@ function nedelasDiena(diena, pirmaDiena = 3) {
   return ((pirmaDiena + diena - 1) % 7 + 7) % 7;
 }
 
+function kavetasDarbaDienas(termins, atdots, pirmaDiena = 3, svetki = []) {
+  if (atdots <= termins) {
+    return 0;
+  }
+
+  const svetkuDienas = new Set(svetki);
+  let skaits = 0;
+
+  for (let diena = termins + 1; diena <= atdots; diena++) {
+    if (nedelasDiena(diena, pirmaDiena) === 6) {
+      continue;
+    }
+    if (svetkuDienas.has(diena)) {
+      continue;
+    }
+    skaits++;
+  }
+
+  return skaits;
+}
+
 function topKavetaji(maksas) {
   return [...maksas].sort((a, b) => b - a).slice(0, 3);
 }
@@ -37,4 +58,4 @@ function kopsavilkums(maksas) {
   return `${maksas.length} kavējumi, kopā ${formatetEur(kopa)}`;
 }
 
-module.exports = { kavetasDienas, maksaCenti, nedelasDiena, topKavetaji, formatetEur, kopsavilkums };
+module.exports = { kavetasDienas, kavetasDarbaDienas, maksaCenti, nedelasDiena, topKavetaji, formatetEur, kopsavilkums };
